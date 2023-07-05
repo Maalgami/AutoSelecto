@@ -7,6 +7,6 @@ from django.views.generic import TemplateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('users.api.urls')),
-    path('api/', include('concesionariaApp.urls')),
+    path('api/', include('apps.users.api.urls')),
+    path('api/', include('apps.concesionariaApp.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

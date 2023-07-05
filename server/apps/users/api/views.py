@@ -1,6 +1,6 @@
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
-from users.models import StaffMember, Client
+from apps.users.models import StaffMember, Client
 from rest_framework import generics
 
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
