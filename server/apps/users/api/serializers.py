@@ -1,4 +1,4 @@
-from users.models import Client, StaffMember
+from apps.users.models import Client, StaffMember
 from rest_framework.serializers import ModelSerializer
 from rest_framework import serializers
 from django.contrib.auth import get_user_model

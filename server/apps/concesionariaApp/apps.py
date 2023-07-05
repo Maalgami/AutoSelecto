@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class ConcesionariaappConfig(AppConfig):
+class ConcesionariaAppConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'concesionariaApp'
+    name = 'apps.concesionariaApp'

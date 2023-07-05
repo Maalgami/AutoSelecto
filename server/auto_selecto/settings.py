@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 import logging
+from dotenv import load_dotenv
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -10,7 +12,7 @@ from datetime import timedelta
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!g67hk4@#-%h_829hyhppsih#s36xvldtouf4q%oi2qt3gkv18'#Carga la variable del .env
+SECRET_KEY = os.getenv('SECRET_KEY') # Carga la variable del .env
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -23,26 +25,32 @@ ALLOWED_HOSTS = ["*"] #Indica cuales hostnames se pueden conectar a la aplicaci√
 
 # Application definition
 
-INSTALLED_APPS = [
-    'concesionariaApp.apps.ConcesionariaappConfig',
-    'users.apps.UsersConfig',
+DEFAULT_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+]
+
+LOCAL_APPS = [
+    'apps.concesionariaApp',
+    'apps.users',
+]
+
+THIRD_PARTY_APPS = [
     'corsheaders',
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
     'djoser'
 ]
 
+INSTALLED_APPS = DEFAULT_APPS + LOCAL_APPS + THIRD_PARTY_APPS
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-
     "corsheaders.middleware.CorsMiddleware",
-
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -78,11 +86,11 @@ WSGI_APPLICATION = 'auto_selecto.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'auto_selecto',
-        'USER': 'auto_s',
-        'PASSWORD': 'root',
-        'HOST': 'localhost',
-        'DATABASE_PORT': '5432',
+        'NAME': os.getenv('DATABASE_NAME'),
+        'USER': os.getenv('POSTGRES_USER'),
+        'PASSWORD': os.getenv('PASSWORD'),
+        'HOST': os.getenv('HOST'),
+        'DATABASE_PORT': os.getenv('DATABASE_PORT'),
     }
 }
 
