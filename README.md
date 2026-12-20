@@ -9,7 +9,6 @@ Aplicativo web para una concesionaria de autos
 
 ## Como ejecutar el código con ambiente virtual:
 
-<br>
 1. Instala el paquete "virtualenv":
 
 ```
@@ -24,12 +23,12 @@ python -m venv .venv
 
 3. Para ejecutar el ambiente virtual:
 
-Windows:
+- Windows:
 
 ```
 .\venv\Scripts\activate
 ```
-Mac:
+- Mac:
 
 ```
 source .venv/bin/activate
@@ -43,14 +42,14 @@ pip install -r requirements.txt
 
 5. Para realizar las migraciones a la base de datos de postgres (NOTA: Asegurarse de las respectivas credenciales de acceso a su BD local):
 
-Windows:
+- Windows:
 
 ```
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-Mac:
+- Mac:
 
 ```
 python3 manage.py makemigrations
